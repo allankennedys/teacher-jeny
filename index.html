@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Jeny | Aulas particulares de inglês online</title>
+<meta name="description" content="Jenyfer, professora de inglês há 11 anos. Aulas particulares e online com foco em conversação. Agende uma aula pelo Instagram @teacher_jeny.">
+<meta name="theme-color" content="#2f5b45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 60V30a24 24 0 0 1 48 0v30z' fill='%23e5532d'/%3E%3Cpath d='M16 60V32a16 16 0 0 1 32 0v28z' fill='%232f5b45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Paleta tirada dos posts da Jeny: verde-sálvia ("a indústria da pressa"), vinho e rosa ("A romantização da fluência"),
+   azul ("Salvei, logo aprendi") e o laranja-tomate dos detalhes. */
+:root{
+  --sage:#cddfd1;
+  --sage-2:#a9c7b0;
+  --sage-3:#eef4ef;
+  --green:#2f5b45;
+  --green-dk:#234635;
+  --tomato:#e5532d;
+  --wine:#5c1f26;
+  --pink:#f4c1c6;
+  --blue:#3f5fa8;
+  --ink:#1d1b19;
+  --muted:#4b4f4a;
+  --white:#fff;
+  --pad:clamp(16px,4vw,40px);
+  --radius:clamp(22px,3vw,34px);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--white);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.disp{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+section,[id]{scroll-margin-top:16px}
+
+/* FOTO: --foco = ponto da foto que fica no centro do corte; --zoom = aproximação (1 = foto inteira) */
+.foto{position:relative;overflow:hidden;background:var(--sage-2)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--foco,50% 40%);transform:scale(var(--zoom,1));transform-origin:var(--foco,50% 40%)}
+
+/* brilho dos posts */
+.star{position:absolute;width:30px;height:30px;color:var(--white);z-index:3;pointer-events:none}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;font:700 18px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:background-color .15s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn--green{background:var(--green);color:var(--white)}
+.btn--green:hover{background:var(--green-dk)}
+.btn--pink{background:var(--pink);color:var(--ink)}
+.btn--pink:hover{background:#f8d3d7}
+.btn--line{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.btn--line:hover{background:rgba(255,255,255,.12)}
+.btn svg{width:21px;height:21px;flex:none}
+.dm{font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:2px solid currentColor}
+.dm svg{width:20px;height:20px}
+
+/* etiqueta */
+.tag{display:inline-block;font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;padding:9px 15px 10px;border:3px solid var(--white);border-radius:12px;box-shadow:0 0 0 1px rgba(29,27,25,.14)}
+.tag--tomato{background:var(--tomato);color:var(--ink)}
+.tag--white{background:var(--white);color:var(--ink)}
+.tag--pink{background:var(--pink);color:var(--wine)}
+
+/* faixa do topo */
+.strip{background:var(--ink);color:var(--white);font-size:15px}
+.strip .wrap{display:flex;align-items:center;justify-content:center;gap:6px 18px;flex-wrap:wrap;min-height:44px;padding-top:6px;padding-bottom:6px;text-align:center}
+.strip strong{font-weight:800}
+.strip a{display:inline-flex;align-items:center;gap:6px;color:var(--pink);font-weight:800;text-underline-offset:4px;white-space:nowrap}
+.strip a svg{width:16px;height:16px}
+.strip a:focus-visible{outline-color:var(--pink)}
+
+/* cabeçalho */
+.top{padding:16px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-family:Gloock,Georgia,serif;font-size:26px;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:26px}
+.nav a:not(.btn){font-weight:600;font-size:16px;text-decoration:none}
+.nav a:not(.btn):hover{color:var(--green);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.nav .btn{min-height:46px;padding:10px 20px;font-size:16px}
+.top__cta{display:none}
+
+/* hero */
+.hero{background:var(--sage);border-radius:var(--radius);padding:clamp(26px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4vw,56px);align-items:center;overflow:hidden}
+.handle{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;margin-bottom:18px;text-decoration:none}
+.handle>svg{width:20px;height:20px;flex:none;color:var(--green)}
+.handle__av{display:none;width:40px;height:40px;border-radius:50%;flex:none;border:2px solid var(--tomato);margin-right:2px;--foco:50% 48%;--zoom:1.7}
+.hero h1{font-size:clamp(44px,5.8vw,78px);margin-bottom:22px;color:var(--ink)}
+.hero__copy>p{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:30em}
+.hero__copy>p strong{color:var(--ink)}
+.facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:22px}
+.facts li{display:inline-flex;align-items:center;gap:8px;background:var(--white);border-radius:999px;padding:7px 14px 7px 10px;font-weight:700;font-size:15.5px}
+.facts svg{width:18px;height:18px;color:var(--green);flex:none}
+.hero__ctas{margin-top:28px}
+.hero__alt{margin-top:16px;font-size:16px;color:var(--muted)}
+.hero__alt a{color:var(--green);font-weight:800;text-underline-offset:4px;text-decoration-thickness:2px}
+
+.collage{position:relative;width:100%;max-width:470px;justify-self:center;padding:44px 0 34px}
+.arch{position:relative;width:min(320px,68%);margin:0 auto;aspect-ratio:4/5}
+.arch::before{content:"";position:absolute;inset:0;border-radius:999px 999px 0 0;background:var(--tomato);transform:translate(-18px,16px)}
+.arch .foto{position:absolute;inset:0;border-radius:999px 999px 0 0;--foco:50% 42%;--zoom:1}
+.bubble{max-width:250px;padding:11px 16px 12px;border-radius:22px;font-weight:600;font-size:16px;line-height:1.35}
+.bubble--en{background:var(--white);color:var(--ink);border-bottom-left-radius:6px}
+.bubble--pt{background:var(--green);color:var(--white);border-bottom-right-radius:6px}
+.collage .b1{position:absolute;left:0;top:8px;z-index:2}
+.collage .b2{position:absolute;right:0;top:60px;z-index:2}
+.collage .s1{position:absolute;right:0;bottom:6px;z-index:3;transform:rotate(-6deg);font-size:23px}
+.collage .s2{position:absolute;left:2%;bottom:64px;z-index:3;transform:rotate(4deg);font-size:17px;padding:8px 13px 9px}
+.collage .st1{left:8%;top:30%;width:34px;height:34px}
+.collage .st2{right:9%;bottom:30%;width:22px;height:22px}
+
+/* seções */
+.sec{padding:clamp(56px,8vw,104px) 0}
+.sec__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(26px,3.4vw,44px)}
+.h2{font-size:clamp(38px,4.8vw,62px);color:var(--ink)}
+.sec__head p{font-size:18px;color:var(--muted);max-width:26em}
+
+/* para quem é */
+.fit{border:2px solid var(--sage-2);border-radius:var(--radius);padding:clamp(28px,5vw,60px) clamp(22px,5vw,64px) clamp(30px,5vw,64px)}
+.fit .sec__head{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);padding-bottom:clamp(22px,3vw,34px);border-bottom:2px solid var(--sage-2);margin-bottom:clamp(26px,3.4vw,40px)}
+.fit .h2{font-size:clamp(36px,3.8vw,50px)}
+.checks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}
+.checks li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;align-items:start}
+.checks svg{width:38px;height:38px}
+.checks h3{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(24px,2.1vw,29px);line-height:1.1;margin:3px 0 8px}
+.checks p{font-size:17.5px;color:var(--muted);max-width:27em}
+
+/* aulas */
+.aulas{background:var(--green);color:var(--white);border-radius:var(--radius);padding:clamp(28px,5vw,64px)}
+.aulas__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(30px,5vw,64px);align-items:end;margin-bottom:clamp(30px,4vw,48px)}
+.aulas .tag{transform:rotate(-4deg);font-size:20px;margin-bottom:18px}
+.aulas .h2{color:var(--white);font-size:clamp(40px,4.8vw,64px)}
+.aulas__head p:not(.tag){font-size:clamp(17px,1.45vw,19px);color:#e6efe8}
+.aulas__head .btn{margin-top:24px}
+.aulas__body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+
+.ficha{background:var(--white);color:var(--ink);border-radius:22px;overflow:hidden}
+.ficha__head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--white);padding:15px 22px;font-weight:700;font-size:16px}
+.ficha__head span:last-child{color:var(--pink);font-family:Gloock,Georgia,serif;font-weight:400;font-size:19px;line-height:1}
+.ficha dl{margin:0}
+.ficha .row{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:15px 22px;border-top:2px solid var(--sage-3)}
+.ficha .row:first-child{border-top:0}
+.ficha .row:nth-child(even){background:var(--sage-3)}
+.ficha dt{font-size:15px;font-weight:600;color:var(--muted);padding-top:2px}
+.ficha dd{margin:0;font-size:17px;font-weight:800;line-height:1.45}
+.mark{background:var(--pink);color:var(--wine);padding:2px 10px;border-radius:6px}
+
+.phrases{background:var(--white);color:var(--ink);border-radius:26px;padding:20px clamp(16px,2.4vw,24px) 24px;transform:rotate(1.2deg)}
+.phrases__title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--muted);padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid var(--sage-3)}
+.phrases__title svg{width:22px;height:22px;color:var(--tomato);flex:none}
+.pair{display:grid;gap:6px}
+.pair+.pair{margin-top:16px}
+.pair .bubble{max-width:86%}
+.pair .bubble--en{background:var(--sage-3);justify-self:start}
+.pair .bubble--pt{justify-self:end}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);align-items:center}
+.about .h2{margin-bottom:20px}
+.about__text>p{font-size:clamp(17px,1.45vw,19px);color:var(--muted);max-width:32em}
+.about__text>p+p{margin-top:14px}
+.about__text>p strong{color:var(--ink)}
+.about__links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
+.posts a{position:relative;aspect-ratio:1;border-radius:18px;padding:clamp(14px,1.8vw,22px);display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;overflow:hidden;transition:transform .15s}
+.posts a:hover{transform:translateY(-3px) rotate(0deg)!important}
+.posts a:nth-child(1){background:var(--ink);color:var(--white);transform:rotate(-1.6deg)}
+.posts a:nth-child(2){background:var(--wine);color:var(--pink);transform:rotate(1.4deg)}
+.posts a:nth-child(3){background:var(--sage-2);color:var(--ink);transform:rotate(1deg)}
+.posts a:nth-child(4){background:var(--blue);color:var(--white);transform:rotate(-1.2deg)}
+.posts strong{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(18px,1.9vw,25px);line-height:1.08}
+.posts small{display:block;margin-top:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.85}
+.posts .star{top:14px;right:14px;width:22px;height:22px;color:currentColor}
+.posts a:nth-child(3) .star{color:var(--tomato)}
+.posts__cap{grid-column:1/-1;font-size:15px;color:var(--muted);margin-top:4px}
+
+/* final */
+.final{background:var(--wine);color:var(--white);border-radius:var(--radius);padding:clamp(32px,5.4vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center;position:relative;overflow:hidden}
+.final .tag{transform:rotate(-4deg);font-size:clamp(18px,1.8vw,22px);margin-bottom:20px}
+.final .h2{color:var(--white);font-size:clamp(42px,5.4vw,76px);max-width:12ch}
+.final__text>p:not(.tag){font-size:clamp(17px,1.5vw,20px);margin-top:18px;max-width:30em;color:var(--pink)}
+.final__ctas{display:flex;flex-direction:column;gap:14px;min-width:300px}
+.final .star{color:var(--pink);opacity:.9}
+.final .st1{right:6%;top:12%;width:30px;height:30px}
+.final .st2{right:12%;top:26%;width:16px;height:16px}
+
+/* rodapé */
+.foot{padding:40px 0 44px;margin-top:clamp(16px,3vw,32px)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px}
+.foot p,.foot nav{font-size:15px;color:var(--muted)}
+.foot nav{display:flex;gap:8px 22px;flex-wrap:wrap}
+.foot nav a{font-weight:800;color:var(--ink)}
+
+@media (max-width:960px){
+  .hero,.about{grid-template-columns:1fr}
+  .aulas__head,.aulas__body{grid-template-columns:1fr}
+  .aulas__body{gap:28px}
+  .final{grid-template-columns:1fr}
+  .final__ctas{min-width:0;flex-direction:row;flex-wrap:wrap}
+  .handle__av{display:block}
+  .posts{max-width:560px}
+}
+@media (max-width:820px){
+  .nav{display:none}
+  .top__cta{display:inline-flex;min-height:46px;padding:10px 20px;font-size:16px}
+  .fit .sec__head{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  .strip{font-size:14px}
+  .strip .wrap{gap:4px 12px}
+  .brand{font-size:22px}
+  .top{padding:12px 0}
+  .top .wrap{gap:10px}
+  .top__cta{padding:10px 18px}
+  .hero{padding:26px 20px 18px}
+  .hero h1{font-size:clamp(40px,11.5vw,50px)}
+  .facts li{font-size:15px}
+  .hero__ctas .btn{width:100%;font-size:17px;padding:14px 20px}
+  .hero__alt{text-align:center}
+  /* celular: os balões ficam em cima da foto, fora dela, para não cobrir o rosto */
+  .collage{padding:0 0 56px}
+  .arch{width:68%;margin-top:18px}
+  .collage .b1,.collage .b2{position:relative;top:auto;left:auto;right:auto;width:fit-content}
+  .collage .b2{margin:8px 0 0 auto}
+  .bubble{font-size:15px;max-width:230px}
+  .collage .s1{font-size:19px;bottom:0;right:0}
+  .collage .s2{left:0;bottom:40px;font-size:15px}
+  .collage .st1{left:2%;top:auto;bottom:46%}
+  .collage .st2{display:none}
+  .fit{padding:28px 20px 30px}
+  .checks li{grid-template-columns:32px minmax(0,1fr);gap:14px}
+  .checks svg{width:32px;height:32px}
+  .checks h3{margin-top:2px}
+  .checks p{font-size:16.5px}
+  .aulas{padding:28px 20px}
+  .aulas__head .btn{width:100%}
+  .ficha__head{padding:14px 18px}
+  .ficha .row{grid-template-columns:1fr;gap:2px;padding:13px 18px}
+  .phrases{transform:none}
+  .posts strong{font-size:17px}
+  .posts small{font-size:11.5px}
+  .posts .star{width:16px;height:16px;top:10px;right:10px}
+  .final{padding:32px 22px}
+  .final__ctas{flex-direction:column}
+  .final__ctas .btn{width:100%}
+}
+@media (max-width:480px){
+  .strip a{display:none}
+}
+@media (max-width:400px){
+  .hero__ctas .btn svg{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<!-- AGENDAR: os botões com class="js-agendar" abrem a conversa no Instagram (@teacher_jeny) enquanto não houver link de agendamento próprio (o "Agende uma aula" da bio). Para trocar, substitua o href deles. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M3.4 11.2L20 4l-5.6 16.2-3.2-6.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.2 13.3L20 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="ck" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#2f5b45"/><path d="M11.5 19.6l5 5L27 13.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" fill="currentColor"/></symbol>
+  <symbol id="f-anos" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="f-online" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M1.5 19.5h21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+  <symbol id="f-fala" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M7 10.5h10M7 13.5h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="strip">
+  <div class="wrap">
+    <p><strong>Agende uma aula</strong> · particular, online e com foco em conversação</p>
+    <a class="js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener">Agendar pelo Instagram <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top">teacher <span>jeny</span></a>
+    <a class="btn btn--green top__cta js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener">Agendar</a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#para-quem">Para quem é</a>
+      <a href="#aulas">As aulas</a>
+      <a href="#sobre">Sobre</a>
+      <a class="btn btn--green js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener">Agendar uma aula</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <a class="handle" href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><span class="handle__av foto"><img src="img/jeny.jpg" width="828" height="828" alt=""></span><svg aria-hidden="true"><use href="#ig"/></svg>@teacher_jeny</a>
+        <h1 class="disp" id="hero-title">Inglês pra conversar de verdade.</h1>
+        <p>Aulas particulares e online com a <strong>Teacher Jeny</strong>, professora de inglês há 11 anos. O foco é conversação: a aula gira em torno de você falar.</p>
+        <ul class="facts">
+          <li><svg aria-hidden="true"><use href="#f-anos"/></svg>Teacher há 11 anos</li>
+          <li><svg aria-hidden="true"><use href="#f-online"/></svg>Particular e online</li>
+          <li><svg aria-hidden="true"><use href="#f-fala"/></svg>Foco em conversação</li>
+        </ul>
+        <div class="hero__ctas">
+          <a class="btn btn--green js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar uma aula</a>
+          <p class="hero__alt">Quer conhecer antes? <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener">Veja o Instagram da Jeny</a></p>
+        </div>
+      </div>
+      <div class="collage">
+        <p class="bubble bubble--en b1" lang="en">Can we just talk today?</p>
+        <p class="bubble bubble--pt b2">Podemos só conversar hoje?</p>
+        <div class="arch">
+          <div class="foto"><img src="img/jeny.jpg" width="828" height="828" alt="Teacher Jeny, de blusa branca de gola alta"></div>
+        </div>
+        <svg class="star st1" aria-hidden="true"><use href="#star"/></svg>
+        <svg class="star st2" aria-hidden="true"><use href="#star"/></svg>
+        <p class="tag tag--white s2">Teacher Jeny</p>
+        <p class="tag tag--tomato s1">Foco em conversação</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" id="para-quem" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="fit">
+        <div class="sec__head">
+          <h2 class="disp h2" id="fit-title">As aulas são pra você se…</h2>
+          <p>Se você se reconheceu em pelo menos um desses, vale agendar uma aula.</p>
+        </div>
+        <ul class="checks">
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Entende, mas não fala</h3><p>Lê, assiste série, pega uma palavra ou outra, mas na hora de falar, trava.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Cansou da pressa</h3><p>Já caiu em promessa de fluência rápida e se frustrou.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Precisa do inglês</h3><p>Pro trabalho, pra uma vaga, ou porque o inglês virou requisito até em emprego que nem usa inglês.</p></div></li>
+          <li><svg aria-hidden="true"><use href="#ck"/></svg>
+            <div><h3>Quer aula só sua</h3><p>Particular e online, sem turma, sem se esconder no fundo da sala.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="aulas">
+    <section class="aulas" aria-labelledby="aulas-title">
+      <div class="aulas__head">
+        <div>
+          <p class="tag tag--pink">Agende uma aula</p>
+          <h2 class="disp h2" id="aulas-title">Particular, online e com foco em conversação</h2>
+        </div>
+        <div>
+          <p>Uma aula só sua, de onde você estiver, com uma professora que ensina inglês há 11 anos. O tempo da aula vai pra você praticar a fala.</p>
+          <a class="btn btn--pink js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar pelo Instagram</a>
+        </div>
+      </div>
+      <div class="aulas__body">
+        <div class="ficha" role="group" aria-label="Como são as aulas">
+          <div class="ficha__head"><span>Como são as aulas</span><span>Teacher Jeny</span></div>
+          <dl>
+            <div class="row"><dt>Formato</dt><dd>Particular, uma pessoa por aula</dd></div>
+            <div class="row"><dt>Onde</dt><dd>Online</dd></div>
+            <div class="row"><dt>Foco</dt><dd>Conversação</dd></div>
+            <div class="row"><dt>Experiência</dt><dd>Teacher há 11 anos</dd></div>
+            <div class="row"><dt>Agendamento</dt><dd><span class="mark">Por mensagem no Instagram</span></dd></div>
+          </dl>
+        </div>
+        <div class="phrases">
+          <p class="phrases__title"><svg aria-hidden="true"><use href="#send"/></svg>Frases pra destravar a conversa</p>
+          <div class="pair">
+            <p class="bubble bubble--en" lang="en">Could you speak a little slower?</p>
+            <p class="bubble bubble--pt">Pode falar um pouco mais devagar?</p>
+          </div>
+          <div class="pair">
+            <p class="bubble bubble--en" lang="en">What do you mean by that?</p>
+            <p class="bubble bubble--pt">O que você quer dizer com isso?</p>
+          </div>
+          <div class="pair">
+            <p class="bubble bubble--en" lang="en">I see what you mean.</p>
+            <p class="bubble bubble--pt">Entendi o que você quis dizer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sec" id="sobre" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div class="about__text">
+        <h2 class="disp h2" id="about-title">Oi, eu sou a Jenyfer!</h2>
+        <p>Sou professora de inglês há <strong>11 anos</strong> e dou aulas particulares online, com foco em conversação.</p>
+        <p>No Instagram eu falo de aprender inglês do jeito que ele é: sem pressa e sem romantizar a fluência.</p>
+        <div class="about__links">
+          <a class="btn btn--green js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar uma aula</a>
+          <a class="dm" href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>@teacher_jeny</a>
+        </div>
+      </div>
+      <div class="posts">
+        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg class="star" aria-hidden="true"><use href="#star"/></svg><strong>Coisas sobre aprender inglês que ninguém quer ouvir</strong><small>@TEACHER_JENY</small></a>
+        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>A romantização da fluência</strong><small>@TEACHER_JENY</small></a>
+        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg class="star" aria-hidden="true"><use href="#star"/></svg><strong>A indústria da pressa pra aprender inglês</strong><small>@TEACHER_JENY</small></a>
+        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>O inglês virou requisito até para empregos que não usam inglês</strong><small>@TEACHER_JENY</small></a>
+        <p class="posts__cap">Alguns temas dos posts da Jeny no Instagram.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="contato">
+    <section class="final" aria-labelledby="final-title">
+      <svg class="star st1" aria-hidden="true"><use href="#star"/></svg>
+      <svg class="star st2" aria-hidden="true"><use href="#star"/></svg>
+      <div class="final__text">
+        <p class="tag tag--tomato">Agende uma aula</p>
+        <h2 class="disp h2" id="final-title">Bora conversar em inglês?</h2>
+        <p>As aulas são particulares e online. Para agendar, é só mandar uma mensagem no Instagram @teacher_jeny.</p>
+      </div>
+      <div class="final__ctas">
+        <a class="btn btn--pink js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar uma aula</a>
+        <a class="btn btn--line" href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>Ver o Instagram</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#top">teacher <span>jeny</span></a>
+    <p>Jenyfer · Professora de inglês</p>
+    <nav aria-label="Rodapé">
+      <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener">@teacher_jeny</a>
+      <span>© 2026</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
