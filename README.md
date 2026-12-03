@@ -2,7 +2,7 @@
 
 Site de uma página da Teacher Jeny (Jenyfer, [@teacher_jeny](https://www.instagram.com/teacher_jeny/)), professora de inglês há 11 anos: aulas particulares, online, com foco em conversação.
 
-Mesma base dos sites da Teacher Victoria e da Teacher Camila, com visual próprio tirado dos posts dela: verde-sálvia, vinho e rosa, azul e laranja-tomate; fontes Gloock (títulos) e Hanken Grotesk (texto); temas reais dos posts na seção "Sobre".
+Mesma base dos sites da Teacher Victoria e da Teacher Camila, com visual próprio tirado dos posts dela: verde-sálvia, vinho e rosa, azul e laranja-tomate; fontes Gloock (títulos) e Hanken Grotesk (texto).
 
 HTML, CSS e um pouco de JavaScript (popup do formulário), sem build. Publicado pelo GitHub Pages em https://teacherjeny.agenciaalpi.com.br (arquivo `CNAME`). Para ver localmente, abra o `index.html` no navegador.
 

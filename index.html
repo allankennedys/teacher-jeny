@@ -157,22 +157,12 @@ section,[id]{scroll-margin-top:16px}
 .pair .bubble--pt{justify-self:end}
 
 /* sobre */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);align-items:center}
-.about .h2{margin-bottom:20px}
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px clamp(30px,5vw,72px);align-items:start}
+.about .h2{margin:0}
 .about__text>p{font-size:clamp(17px,1.45vw,19px);color:var(--muted);max-width:32em}
 .about__text>p+p{margin-top:14px}
 .about__text>p strong{color:var(--ink)}
 .about__links{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:30px}
-.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,18px)}
-.posts a{position:relative;aspect-ratio:1;border-radius:18px;padding:clamp(14px,1.8vw,22px);display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;overflow:hidden;transition:transform .15s}
-.posts a:hover{transform:translateY(-3px) rotate(0deg)!important}
-.posts a:nth-child(1){background:var(--ink);color:var(--white);transform:rotate(-1.6deg)}
-.posts a:nth-child(2){background:var(--wine);color:var(--pink);transform:rotate(1.4deg)}
-.posts a:nth-child(3){background:var(--sage-2);color:var(--ink);transform:rotate(1deg)}
-.posts a:nth-child(4){background:var(--blue);color:var(--white);transform:rotate(-1.2deg)}
-.posts strong{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(18px,1.9vw,25px);line-height:1.08}
-.posts small{display:block;margin-top:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.85}
-.posts__cap{grid-column:1/-1;font-size:15px;color:var(--muted);margin-top:4px}
 
 /* final */
 .final{background:var(--wine);color:var(--white);border-radius:var(--radius);padding:clamp(32px,5.4vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center;position:relative;overflow:hidden}
@@ -195,7 +185,6 @@ section,[id]{scroll-margin-top:16px}
   .final{grid-template-columns:1fr}
   .final__ctas{min-width:0;flex-direction:row;flex-wrap:wrap}
   .handle__av{display:block}
-  .posts{max-width:560px}
 }
 @media (max-width:820px){
   .nav{display:none}
@@ -234,8 +223,6 @@ section,[id]{scroll-margin-top:16px}
   .ficha__head{padding:14px 18px}
   .ficha .row{grid-template-columns:1fr;gap:2px;padding:13px 18px}
   .phrases{transform:none}
-  .posts strong{font-size:17px}
-  .posts small{font-size:11.5px}
   .final{padding:32px 22px}
   .final__ctas{flex-direction:column}
   .final__ctas .btn{width:100%}
@@ -451,21 +438,14 @@ section,[id]{scroll-margin-top:16px}
 
   <section class="sec" id="sobre" aria-labelledby="about-title">
     <div class="wrap about">
+      <h2 class="disp h2" id="about-title">Oi, eu sou a Jenyfer!</h2>
       <div class="about__text">
-        <h2 class="disp h2" id="about-title">Oi, eu sou a Jenyfer!</h2>
         <p>Sou professora de inglês há <strong>11 anos</strong> e dou aulas particulares online, com foco em conversação.</p>
         <p>No Instagram eu falo de aprender inglês do jeito que ele é: sem pressa e sem romantizar a fluência.</p>
         <div class="about__links">
           <a class="btn btn--green js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar uma aula</a>
           <a class="dm" href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>@teacher_jeny</a>
         </div>
-      </div>
-      <div class="posts">
-        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>Coisas sobre aprender inglês que ninguém quer ouvir</strong><small>@TEACHER_JENY</small></a>
-        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>A romantização da fluência</strong><small>@TEACHER_JENY</small></a>
-        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>A indústria da pressa pra aprender inglês</strong><small>@TEACHER_JENY</small></a>
-        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>O inglês virou requisito até para empregos que não usam inglês</strong><small>@TEACHER_JENY</small></a>
-        <p class="posts__cap">Alguns temas dos posts da Jeny no Instagram.</p>
       </div>
     </div>
   </section>
