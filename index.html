@@ -258,11 +258,58 @@ section,[id]{scroll-margin-top:16px}
 @media (max-width:400px){
   .hero__ctas .btn svg{display:none}
 }
+/* popup do formulário (as mesmas perguntas do Google Forms da Jeny) */
+.pop{margin:auto;width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:var(--radius);background:var(--white);color:var(--ink);overflow:hidden}
+.pop[open]{display:flex;flex-direction:column}
+.pop::backdrop{background:rgba(29,27,25,.55)}
+.pop__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 28px 18px;background:var(--sage)}
+.pop__head h2{font-size:clamp(30px,4vw,40px);color:var(--ink)}
+.pop__head p{margin-top:6px;font-size:16px;color:var(--muted)}
+.pop__x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--white);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.pop__x svg{width:20px;height:20px}
+.pop__x:hover{background:var(--sage-3)}
+.pop form{display:flex;flex-direction:column;min-height:0;flex:1}
+.pop__body{overflow-y:auto;padding:8px 28px 28px;overscroll-behavior:contain}
+.pop fieldset{border:0;padding:0;margin:0}
+.pop .grupo{padding-top:22px}
+.pop .grupo>legend{float:left;width:100%;font-family:Gloock,Georgia,serif;font-size:23px;line-height:1.1;padding-bottom:12px;margin-bottom:4px;border-bottom:2px solid var(--sage-3)}
+.pop .grupo>legend+*{clear:both}
+.campo{margin-top:16px}
+.campo>label,.campo>legend{display:block;font-weight:700;font-size:16.5px;line-height:1.35;margin-bottom:8px;padding:0}
+.campo .ex{display:block;font-weight:500;font-size:15px;color:var(--muted);margin-top:2px}
+.req{color:#b8391a;margin-left:3px}
+.pop input[type=text],.pop input[type=tel],.pop textarea{width:100%;font:500 17px/1.4 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--white);border:2px solid #c7d3ca;border-radius:12px;padding:11px 14px}
+.pop textarea{min-height:92px;resize:vertical}
+.pop input:focus,.pop textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(47,91,69,.18)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.opcoes{display:grid;gap:8px}
+.opcoes--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opcoes--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opcao{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border:2px solid #dbe4dd;border-radius:12px;font-weight:500;font-size:16px;line-height:1.35;cursor:pointer}
+.opcao input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--green)}
+.opcao:has(input:checked){border-color:var(--green);background:var(--sage-3)}
+.opcao:has(input:focus-visible){outline:3px solid var(--tomato);outline-offset:2px}
+.pop__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 28px;border-top:2px solid var(--sage-3);background:var(--white)}
+.pop__foot p{font-size:14.5px;color:var(--muted);max-width:24em}
+.pop__foot .btn{min-height:52px}
+.pop__foot .pop__erro{color:#b8391a;font-weight:700;font-size:15px}
+.pop__ok{padding:40px 28px 44px;text-align:center}
+.pop__ok h3{font-family:Gloock,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin-bottom:10px}
+.pop__ok p{color:var(--muted);max-width:28em;margin:0 auto 24px}
+@media (max-width:600px){
+  .pop{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+  .pop__head{padding:18px 20px 14px}
+  .pop__body{padding:4px 20px 24px}
+  .pop__foot{padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+  #pop-nota{display:none}
+  .pop__foot .btn{width:100%}
+  .duo,.opcoes--2{grid-template-columns:1fr}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<!-- AGENDAR: os botões com class="js-agendar" abrem a conversa no Instagram (@teacher_jeny) enquanto não houver link de agendamento próprio (o "Agende uma aula" da bio). Para trocar, substitua o href deles. -->
+<!-- AGENDAR: os botões com class="js-agendar" abrem o popup com o formulário de agendamento (fim da página). Sem JavaScript, levam à conversa no Instagram (@teacher_jeny). -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="send" viewBox="0 0 24 24"><path d="M3.4 11.2L20 4l-5.6 16.2-3.2-6.9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.2 13.3L20 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -278,7 +325,7 @@ section,[id]{scroll-margin-top:16px}
 <div class="strip">
   <div class="wrap">
     <p><strong>Agende uma aula</strong> · particular, online e com foco em conversação</p>
-    <a class="js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener">Agendar pelo Instagram <svg aria-hidden="true"><use href="#arr"/></svg></a>
+    <a class="js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener">Agendar uma aula <svg aria-hidden="true"><use href="#arr"/></svg></a>
   </div>
 </div>
 
@@ -356,7 +403,7 @@ section,[id]{scroll-margin-top:16px}
         </div>
         <div>
           <p>Uma aula só sua, de onde você estiver, com uma professora que ensina inglês há 11 anos. O tempo da aula vai pra você praticar a fala.</p>
-          <a class="btn btn--pink js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar pelo Instagram</a>
+          <a class="btn btn--pink js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar uma aula</a>
         </div>
       </div>
       <div class="aulas__body">
@@ -367,7 +414,7 @@ section,[id]{scroll-margin-top:16px}
             <div class="row"><dt>Onde</dt><dd>Online</dd></div>
             <div class="row"><dt>Foco</dt><dd>Conversação</dd></div>
             <div class="row"><dt>Experiência</dt><dd>Teacher há 11 anos</dd></div>
-            <div class="row"><dt>Agendamento</dt><dd><span class="mark">Por mensagem no Instagram</span></dd></div>
+            <div class="row"><dt>Agendamento</dt><dd><span class="mark">Pelo formulário do site</span></dd></div>
           </dl>
         </div>
         <div class="phrases">
@@ -417,7 +464,7 @@ section,[id]{scroll-margin-top:16px}
       <div class="final__text">
         <p class="tag tag--tomato">Agende uma aula</p>
         <h2 class="disp h2" id="final-title">Bora conversar em inglês?</h2>
-        <p>As aulas são particulares e online. Para agendar, é só mandar uma mensagem no Instagram @teacher_jeny.</p>
+        <p>As aulas são particulares e online. Para agendar, é só responder o formulário: são poucas perguntas sobre você e o seu inglês.</p>
       </div>
       <div class="final__ctas">
         <a class="btn btn--pink js-agendar" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#cal"/></svg>Agendar uma aula</a>
@@ -437,5 +484,129 @@ section,[id]{scroll-margin-top:16px}
     </nav>
   </div>
 </footer>
+<!-- FORMULÁRIO: as perguntas são as do Google Forms da Jeny ("Agende uma aula"). As respostas vão para o próprio Google Forms dela
+     quando FORM_ACAO e os códigos entry.* do script abaixo estiverem preenchidos. -->
+<dialog class="pop" id="agendar" aria-labelledby="pop-title">
+  <div class="pop__head">
+    <div>
+      <h2 class="disp" id="pop-title">Agende uma aula</h2>
+      <p>Responda as perguntas abaixo para agendar sua aula.</p>
+    </div>
+    <button class="pop__x" type="button" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  </div>
+  <form id="form-agendar" novalidate>
+    <div class="pop__body">
+      <fieldset class="grupo">
+        <legend>Sobre você</legend>
+        <div class="campo"><label for="f-nome">Nome completo<span class="req" aria-hidden="true">*</span></label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+        <div class="duo">
+          <div class="campo"><label for="f-idade">Idade<span class="req" aria-hidden="true">*</span></label><input id="f-idade" name="idade" type="text" inputmode="numeric" required></div>
+          <div class="campo"><label for="f-cidade">Cidade<span class="req" aria-hidden="true">*</span></label><input id="f-cidade" name="cidade" type="text" autocomplete="address-level2" required></div>
+        </div>
+        <div class="campo"><label for="f-tel">Telefone/WhatsApp<span class="req" aria-hidden="true">*</span></label><input id="f-tel" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Seu inglês</legend>
+        <div class="campo"><label for="f-porque">Por que você quer estudar inglês?<span class="req" aria-hidden="true">*</span></label><input id="f-porque" name="porque" type="text" required></div>
+        <div class="campo"><label for="f-estudou">Você já estudou inglês antes?<span class="req" aria-hidden="true">*</span></label><input id="f-estudou" name="estudou" type="text" required></div>
+        <div class="campo"><label for="f-ultimo">Se já estudou, qual foi seu último nível?<span class="ex">Ex.: básico, intermediário, avançado, não sei dizer</span></label><input id="f-ultimo" name="ultimo_nivel" type="text"></div>
+        <fieldset class="campo">
+          <legend>Atualmente, como você avalia seu nível de inglês?<span class="req" aria-hidden="true">*</span></legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="nivel" value="Iniciante total (sei poucas palavras)" required>Iniciante total (sei poucas palavras)</label>
+            <label class="opcao"><input type="radio" name="nivel" value="Falso iniciante (já sei o básico, mas falta segurança)">Falso iniciante (já sei o básico, mas falta segurança)</label>
+            <label class="opcao"><input type="radio" name="nivel" value="Intermediário (me viro, mas ainda travo)">Intermediário (me viro, mas ainda travo)</label>
+            <label class="opcao"><input type="radio" name="nivel" value="Avançado (quero melhorar fluência e vocabulário ou outro)">Avançado (quero melhorar fluência e vocabulário ou outro)</label>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Seus objetivos</legend>
+        <div class="campo"><label for="f-importancia">Qual a importância do inglês na sua vida hoje?<span class="req" aria-hidden="true">*</span><span class="ex">Ex.: carreira, viagens, intercâmbio, crescimento pessoal…</span></label><input id="f-importancia" name="importancia" type="text" required></div>
+        <fieldset class="campo" id="f-situacoes">
+          <legend>Em que situação você mais precisa usar inglês?<span class="req" aria-hidden="true">*</span><span class="ex">Pode marcar mais de uma</span></legend>
+          <div class="opcoes opcoes--2">
+            <label class="opcao"><input type="checkbox" name="situacao" value="Trabalho">Trabalho</label>
+            <label class="opcao"><input type="checkbox" name="situacao" value="Entrevista de emprego">Entrevista de emprego</label>
+            <label class="opcao"><input type="checkbox" name="situacao" value="Viagem">Viagem</label>
+            <label class="opcao"><input type="checkbox" name="situacao" value="Mestrado/Doutorado">Mestrado/Doutorado</label>
+            <label class="opcao"><input type="checkbox" name="situacao" value="Intercâmbio">Intercâmbio</label>
+            <label class="opcao"><input type="checkbox" name="situacao" value="Conversação">Conversação</label>
+            <label class="opcao"><input type="checkbox" name="situacao" value="Outros">Outros</label>
+          </div>
+        </fieldset>
+        <fieldset class="campo">
+          <legend>Você prefere estudar em qual período do dia?<span class="req" aria-hidden="true">*</span></legend>
+          <div class="opcoes opcoes--3">
+            <label class="opcao"><input type="radio" name="periodo" value="manhã" required>Manhã</label>
+            <label class="opcao"><input type="radio" name="periodo" value="tarde">Tarde</label>
+            <label class="opcao"><input type="radio" name="periodo" value="noite">Noite</label>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="grupo">
+        <legend>Para a Jeny</legend>
+        <div class="campo"><label for="f-msg">Deixe uma mensagem pra mim!</label><textarea id="f-msg" name="mensagem"></textarea></div>
+      </fieldset>
+    </div>
+    <div class="pop__foot">
+      <p class="pop__erro" id="pop-erro" role="alert" hidden></p>
+      <p id="pop-nota"><span class="req" aria-hidden="true">*</span> Obrigatório. Suas respostas vão direto para a Jeny.</p>
+      <button class="btn btn--green" type="submit">Enviar respostas</button>
+    </div>
+  </form>
+  <div class="pop__ok" id="pop-ok" hidden>
+    <h3>Recebi suas respostas!</h3>
+    <p>Obrigada por preencher. Enquanto isso, dá uma olhada no Instagram.</p>
+    <a class="btn btn--green" href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener">Ver o Instagram</a>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  /* Google Forms da Jeny: endereço .../formResponse e o código entry.* de cada pergunta */
+  var FORM_ACAO = '';
+  var ENTRY = {nome:'', idade:'', cidade:'', telefone:'', porque:'', estudou:'', ultimo_nivel:'', nivel:'', importancia:'', situacao:'', periodo:'', mensagem:''};
+
+  var dlg = document.getElementById('agendar');
+  if (!dlg || typeof dlg.showModal !== 'function') return; /* navegador antigo: os botões seguem para o Instagram */
+  var form = document.getElementById('form-agendar'), ok = document.getElementById('pop-ok'), erro = document.getElementById('pop-erro'), nota = document.getElementById('pop-nota');
+  var origem = null;
+
+  document.querySelectorAll('.js-agendar').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); origem = a; dlg.showModal(); });
+  });
+  dlg.addEventListener('close', function(){ if (origem) origem.focus(); });
+  dlg.querySelectorAll('[data-fechar]').forEach(function(b){ b.addEventListener('click', function(){ dlg.close(); }); });
+  dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); }); /* clique fora fecha */
+
+  var checks = form.querySelectorAll('input[name=situacao]');
+  function validaChecks(){ var algum = Array.prototype.some.call(checks, function(c){ return c.checked; }); checks[0].setCustomValidity(algum ? '' : 'Marque pelo menos uma opção.'); }
+  checks.forEach(function(c){ c.addEventListener('change', validaChecks); });
+
+  function mostraErro(t){ erro.textContent = t; erro.hidden = !t; nota.hidden = !!t; }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); validaChecks();
+    if (!form.checkValidity()) {
+      var inv = form.querySelector('input:invalid, textarea:invalid'); mostraErro('Faltou responder uma pergunta obrigatória.');
+      if (inv) { inv.focus(); inv.reportValidity(); }
+      return;
+    }
+    if (!FORM_ACAO) { mostraErro('O envio ainda não está ligado ao formulário da Jeny.'); return; }
+    var dados = new FormData(form), envio = new URLSearchParams();
+    Object.keys(ENTRY).forEach(function(k){ dados.getAll(k).forEach(function(v){ if (v !== '' && ENTRY[k]) envio.append(ENTRY[k], v); }); });
+    var botao = form.querySelector('[type=submit]'); botao.disabled = true; botao.textContent = 'Enviando…'; mostraErro('');
+    fetch(FORM_ACAO, {method:'POST', mode:'no-cors', body:envio}).then(function(){
+      form.hidden = true; ok.hidden = false; ok.querySelector('a').focus();
+    }).catch(function(){
+      botao.disabled = false; botao.textContent = 'Enviar respostas'; mostraErro('Não foi possível enviar agora. Tente de novo em instantes.');
+    });
+  });
+})();
+</script>
 </body>
 </html>
