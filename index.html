@@ -45,8 +45,6 @@ section,[id]{scroll-margin-top:16px}
 .foto{position:relative;overflow:hidden;background:var(--sage-2)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--foco,50% 40%);transform:scale(var(--zoom,1));transform-origin:var(--foco,50% 40%)}
 
-/* brilho dos posts */
-.star{position:absolute;width:30px;height:30px;color:var(--white);z-index:3;pointer-events:none}
 
 /* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:999px;font:700 18px/1.2 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;text-align:center;transition:background-color .15s,transform .15s}
@@ -174,8 +172,6 @@ section,[id]{scroll-margin-top:16px}
 .posts a:nth-child(4){background:var(--blue);color:var(--white);transform:rotate(-1.2deg)}
 .posts strong{font-family:Gloock,Georgia,serif;font-weight:400;font-size:clamp(18px,1.9vw,25px);line-height:1.08}
 .posts small{display:block;margin-top:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.85}
-.posts .star{top:14px;right:14px;width:22px;height:22px;color:currentColor}
-.posts a:nth-child(3) .star{color:var(--tomato)}
 .posts__cap{grid-column:1/-1;font-size:15px;color:var(--muted);margin-top:4px}
 
 /* final */
@@ -184,9 +180,6 @@ section,[id]{scroll-margin-top:16px}
 .final .h2{color:var(--white);font-size:clamp(42px,5.4vw,76px);max-width:12ch}
 .final__text>p:not(.tag){font-size:clamp(17px,1.5vw,20px);margin-top:18px;max-width:30em;color:var(--pink)}
 .final__ctas{display:flex;flex-direction:column;gap:14px;min-width:300px}
-.final .star{color:var(--pink);opacity:.9}
-.final .st1{right:6%;top:12%;width:30px;height:30px}
-.final .st2{right:12%;top:26%;width:16px;height:16px}
 
 /* rodapé */
 .foot{padding:40px 0 44px;margin-top:clamp(16px,3vw,32px)}
@@ -243,7 +236,6 @@ section,[id]{scroll-margin-top:16px}
   .phrases{transform:none}
   .posts strong{font-size:17px}
   .posts small{font-size:11.5px}
-  .posts .star{width:16px;height:16px;top:10px;right:10px}
   .final{padding:32px 22px}
   .final__ctas{flex-direction:column}
   .final__ctas .btn{width:100%}
@@ -257,6 +249,7 @@ section,[id]{scroll-margin-top:16px}
 /* popup do formulário (as mesmas perguntas do Google Forms da Jeny) */
 .pop{margin:auto;width:min(680px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:var(--radius);background:var(--white);color:var(--ink);overflow:hidden}
 .pop[open]{display:flex;flex-direction:column}
+.pop [hidden]{display:none!important}
 .pop::backdrop{background:rgba(29,27,25,.55)}
 .pop__head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 28px 18px;background:var(--sage)}
 .pop__head h2{font-size:clamp(30px,4vw,40px);color:var(--ink)}
@@ -292,6 +285,7 @@ section,[id]{scroll-margin-top:16px}
 .pop__ok{padding:40px 28px 44px;text-align:center}
 .pop__ok h3{font-family:Gloock,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;margin-bottom:10px}
 .pop__ok p{color:var(--muted);max-width:28em;margin:0 auto 24px}
+.pop__copia{display:block;width:100%;min-height:180px;margin:0 0 20px;font:500 15px/1.45 "Hanken Grotesk",system-ui,sans-serif;color:var(--ink);border:2px solid #c7d3ca;border-radius:12px;padding:12px 14px;text-align:left}
 @media (max-width:600px){
   .pop{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}
   .pop__head{padding:18px 20px 14px}
@@ -312,7 +306,6 @@ section,[id]{scroll-margin-top:16px}
   <symbol id="ck" viewBox="0 0 38 38"><circle cx="19" cy="19" r="19" fill="#2f5b45"/><path d="M11.5 19.6l5 5L27 13.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></symbol>
   <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
-  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" fill="currentColor"/></symbol>
   <symbol id="f-anos" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="f-online" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M1.5 19.5h21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
   <symbol id="f-fala" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="M7 10.5h10M7 13.5h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
@@ -442,9 +435,9 @@ section,[id]{scroll-margin-top:16px}
         </div>
       </div>
       <div class="posts">
-        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg class="star" aria-hidden="true"><use href="#star"/></svg><strong>Coisas sobre aprender inglês que ninguém quer ouvir</strong><small>@TEACHER_JENY</small></a>
+        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>Coisas sobre aprender inglês que ninguém quer ouvir</strong><small>@TEACHER_JENY</small></a>
         <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>A romantização da fluência</strong><small>@TEACHER_JENY</small></a>
-        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><svg class="star" aria-hidden="true"><use href="#star"/></svg><strong>A indústria da pressa pra aprender inglês</strong><small>@TEACHER_JENY</small></a>
+        <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>A indústria da pressa pra aprender inglês</strong><small>@TEACHER_JENY</small></a>
         <a href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener"><strong>O inglês virou requisito até para empregos que não usam inglês</strong><small>@TEACHER_JENY</small></a>
         <p class="posts__cap">Alguns temas dos posts da Jeny no Instagram.</p>
       </div>
@@ -453,8 +446,6 @@ section,[id]{scroll-margin-top:16px}
 
   <div class="wrap" id="contato">
     <section class="final" aria-labelledby="final-title">
-      <svg class="star st1" aria-hidden="true"><use href="#star"/></svg>
-      <svg class="star st2" aria-hidden="true"><use href="#star"/></svg>
       <div class="final__text">
         <p class="tag tag--tomato">Agende uma aula</p>
         <h2 class="disp h2" id="final-title">Bora conversar em inglês?</h2>
@@ -479,7 +470,8 @@ section,[id]{scroll-margin-top:16px}
   </div>
 </footer>
 <!-- FORMULÁRIO: as perguntas são as do Google Forms da Jeny ("Agende uma aula"). As respostas vão para o próprio Google Forms dela
-     quando FORM_ACAO e os códigos entry.* do script abaixo estiverem preenchidos. -->
+     quando FORM_ACAO e os códigos entry.* do script abaixo estiverem preenchidos. Enquanto estiverem vazios, o envio copia as
+     respostas e abre a conversa com a Jeny no Instagram. -->
 <dialog class="pop" id="agendar" aria-labelledby="pop-title">
   <div class="pop__head">
     <div>
@@ -557,6 +549,12 @@ section,[id]{scroll-margin-top:16px}
     <p>Obrigada por preencher. Enquanto isso, dá uma olhada no Instagram.</p>
     <a class="btn btn--green" href="https://www.instagram.com/teacher_jeny/" target="_blank" rel="noopener">Ver o Instagram</a>
   </div>
+  <div class="pop__ok" id="pop-dm" hidden>
+    <h3>Falta só um passo</h3>
+    <p id="pop-dm-txt">Suas respostas foram copiadas. Abra a conversa com a Jeny no Instagram e cole na mensagem.</p>
+    <textarea id="pop-dm-copia" class="pop__copia" readonly hidden aria-label="Suas respostas"></textarea>
+    <a class="btn btn--green" href="https://ig.me/m/teacher_jeny" target="_blank" rel="noopener">Abrir a conversa no Instagram</a>
+  </div>
 </dialog>
 
 <script>
@@ -581,6 +579,19 @@ section,[id]{scroll-margin-top:16px}
   function validaChecks(){ var algum = Array.prototype.some.call(checks, function(c){ return c.checked; }); checks[0].setCustomValidity(algum ? '' : 'Marque pelo menos uma opção.'); }
   checks.forEach(function(c){ c.addEventListener('change', validaChecks); });
 
+  var PERGUNTAS = [['nome','Nome completo'],['idade','Idade'],['cidade','Cidade'],['telefone','Telefone/WhatsApp'],['porque','Por que você quer estudar inglês?'],['estudou','Você já estudou inglês antes?'],['ultimo_nivel','Se já estudou, qual foi seu último nível?'],['nivel','Atualmente, como você avalia seu nível de inglês?'],['importancia','Qual a importância do inglês na sua vida hoje?'],['situacao','Em que situação você mais precisa usar inglês?'],['periodo','Você prefere estudar em qual período do dia?'],['mensagem','Mensagem']];
+  function viaInstagram(){
+    var dados = new FormData(form), linhas = ['Oi, Jeny! Quero agendar uma aula. Minhas respostas:', ''];
+    PERGUNTAS.forEach(function(q){ var v = dados.getAll(q[0]).filter(Boolean).join(', '); if (v) linhas.push(q[1] + (/\?$/.test(q[1]) ? ' ' : ': ') + v); });
+    var texto = linhas.join('\n'), dm = document.getElementById('pop-dm'), copia = document.getElementById('pop-dm-copia');
+    function mostra(copiou){
+      if (!copiou) { document.getElementById('pop-dm-txt').textContent = 'Copie as respostas abaixo, abra a conversa com a Jeny no Instagram e cole na mensagem.'; copia.value = texto; copia.hidden = false; }
+      form.hidden = true; dm.hidden = false; dm.querySelector('a').focus();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texto).then(function(){ mostra(true); }, function(){ mostra(false); });
+    else mostra(false);
+  }
+
   function mostraErro(t){ erro.textContent = t; erro.hidden = !t; nota.hidden = !!t; }
 
   form.addEventListener('submit', function(e){
@@ -590,7 +601,7 @@ section,[id]{scroll-margin-top:16px}
       if (inv) { inv.focus(); inv.reportValidity(); }
       return;
     }
-    if (!FORM_ACAO) { mostraErro('O envio ainda não está ligado ao formulário da Jeny.'); return; }
+    if (!FORM_ACAO) { viaInstagram(); return; } /* sem o Google Forms ligado: copia as respostas e leva para a conversa no Instagram */
     var dados = new FormData(form), envio = new URLSearchParams();
     Object.keys(ENTRY).forEach(function(k){ dados.getAll(k).forEach(function(v){ if (v !== '' && ENTRY[k]) envio.append(ENTRY[k], v); }); });
     var botao = form.querySelector('[type=submit]'); botao.disabled = true; botao.textContent = 'Enviando…'; mostraErro('');
